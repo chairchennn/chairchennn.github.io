@@ -2671,6 +2671,7 @@ function applySnapshot(snap, keys) {
     }
   }
   state.selected = null;
+  tapeEditUid = null; if (state.tool === 'tape') buildTapeUI(); // 復原後膠帶面板回到「貼新的」
   doodleCache.key = ''; cellCache.clear(); resetPhotoCache();
   $$('#presetList .card').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === state.preset)));
   $$('#frameList .card').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === state.frame.id)));
