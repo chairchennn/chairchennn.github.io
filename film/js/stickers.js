@@ -988,7 +988,7 @@ export const HIDDEN_CATS = new Set(['kitty', 'emoji', 'tool']); // tool＝文具
 // 個別不再出現的貼圖（和貓咪小魚、表情臉同一種畫風）
 export const HIDDEN_IDS = new Set(['jp_maneki', 'jp_koi', 'jp_onigiri',
   // 審查後：舊的有臉圖案不再出現在螢光分類
-  'smiley', 'heartbuddy', 'cloudface',
+  'smiley', 'heartbuddy', 'cloudface', 'heart', 'star5', 'flower', 'sun', 'moon', 'ghost',
   // 第九版：法式手繪改成墨線套色（fi_*）；舊的色鉛筆法式（fr_*）留定義、不再出現
   ...ART_FR_JP.filter((d) => d.cat === 'french').map((d) => d.id)]);
 export const CATEGORIES = [

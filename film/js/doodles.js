@@ -373,6 +373,8 @@ export function generateDoodles(o, aspect, avoidBox = null) {
 
 // 第八版：8-bit 像素、連連看星星、蠟筆貓咪（素材在 art/v9.js）
 Object.assign(PACKS, PACKS_V9);
+// 美術總監：法式手繪每個物件最多出現一次
+{ const f = PACKS.french; for (const id of Object.keys({ ...f.small, ...f.medium, ...f.large })) f.max[id] = 1; }
 {
   const SEC = { pixel: 'mixed', dotstar: 'draw', cats: 'draw' };
   for (const p of PRESETS_V9) if (!DOODLE_PRESETS.some((x) => x.id === p.id)) DOODLE_PRESETS.push({ ...p, section: p.section || SEC[p.id] || 'draw' });
