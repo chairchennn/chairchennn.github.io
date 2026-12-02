@@ -1,41 +1,57 @@
-# [題目名稱] — [平台,例如 TryHackMe]
+<!--
+把這個檔案複製一份、改名成題目(例如 thm-blue.md),然後照每一段填。
+英文為主(給澳洲招聘方看);中文 _斜體提示_ 是給你看的，填完可刪。
+重點不是記 flag，而是講清楚：① 漏洞為什麼存在 ② 怎麼利用 ③ 怎麼修。
+-->
 
-- **難度**:Easy / Medium / Hard
-- **類別**:Web / Crypto / Forensics / 靶機 …
-- **日期**:2026-XX-XX
-- **用到的技能**:Nmap、列舉、提權 …
+# [Target Name] — [Platform, e.g. TryHackMe / PortSwigger]
 
-## TL;DR(一句話總結)
+| | |
+|---|---|
+| **Platform** | TryHackMe / PortSwigger / HTB |
+| **Difficulty** | Easy / Medium / Hard |
+| **Category** | Web / Recon / Privilege Escalation / … |
+| **Date** | 2026-XX-XX |
+| **Skills** | Nmap, enumeration, SQLi, … |
 
-> 用一兩句講這台機器/題目的攻擊路徑,例如:透過過期的服務版本取得立足點,再利用 SUID 設定錯誤提權到 root。
+## Summary
+*_一兩句講整條攻擊路徑。例：Found an outdated web service during recon, exploited a SQL injection to bypass login, then escalated to root via a misconfigured SUID binary._*
 
-## 1. 偵察(Recon)
-
-掃描結果、開放的服務與版本。
+## 1. Reconnaissance
+*_你怎麼開始、掃到什麼。貼關鍵指令 + 輸出/截圖。_*
 
 ```bash
-nmap -sV -sC <ip>
+nmap -sV -sC <target-ip>
 ```
 
-(貼關鍵輸出 / 截圖)
+## 2. Enumeration
+*_進一步挖掘，找到可利用的點。_*
 
-## 2. 列舉(Enumeration)
+## 3. The Vulnerability — why it exists
+*_這是作品集最值錢的一段。說清楚這個漏洞的「成因」：什麼設計/設定/程式錯誤造成它。_*
 
-你怎麼進一步挖掘,找到可利用的點。
+- **Type:** e.g. SQL Injection (OWASP A03)
+- **Root cause:** *_例：使用者輸入直接拼進 SQL 查詢，沒有參數化。_*
 
-## 3. 取得立足點(Foothold)
+## 4. Exploitation — how to abuse it
+*_一步一步怎麼利用，附證據(截圖/payload/回應)。_*
 
-怎麼拿到第一個 shell。
+```
+[payload / request]
+```
 
-## 4. 提權(Privilege Escalation)
+*_(截圖放這，敏感資訊打碼)_*
 
-怎麼從一般使用者變成 root / admin。
+## 5. Impact
+*_被利用會怎樣？(拿到什麼資料 / 權限 / 控制權)_*
 
-## 5. 旗子 / 成果
+## 6. Remediation — how to fix it
+*_如果你是防守方，怎麼擋掉。這段讓招聘方知道你不只會打，也懂防。_*
 
-拿到什麼(flag 打碼即可)。
+- *_例：改用參數化查詢 (prepared statements)；最小權限原則；輸入驗證。_*
 
-## 學到什麼 & 修補建議
+## 7. Lessons learned
+*_這題教會你什麼、下次會注意什麼。_*
 
-- 這題教會我:…
-- 如果是防守方,該怎麼擋:…
+---
+> ⚠️ Only tested in an authorised lab environment. No real systems or data involved.
